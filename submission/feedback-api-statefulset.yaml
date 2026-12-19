@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: feedback-api
+spec:
+  serviceName: feedback-api-headless
+  replicas: 2
+  selector:
+    matchLabels:
+      app: feedback-api
+  template:
+    metadata:
+      labels:
+        app: feedback-api
+    spec:
+      containers:
+        - name: feedback-api
+          image: benoitdaigle/feedback-api:submission
+          ports:
+            - containerPort: 5001
+          env:
+            - name: DATABASE_DIR
+              value: /usr/db
+            - name: ASPNETCORE_URLS
+              value: "http://0.0.0.0:5001"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5001
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5001
+          volumeMounts:
+            - name: feedback-storage
+              mountPath: /usr/db
+      volumes:
+        - name: feedback-storage
+          persistentVolumeClaim:
+            claimName: feedback-api-pvc
