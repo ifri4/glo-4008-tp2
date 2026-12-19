@@ -9,7 +9,7 @@ data:
       "uid": "sentence-tp",
       "title": "Sentence Analyzer · Ressources Kubernetes",
       "schemaVersion": 39,
-      "version": 1,
+      "version": 2,
       "editable": false,
       "timezone": "browser",
       "refresh": "15s",
@@ -334,6 +334,44 @@ data:
               }
             },
             "overrides": []
+          }
+        },
+        {
+          "id": 7,
+          "title": "Journaux des microservices",
+          "description": "Journaux stdout et stderr des pods de Sentence Analyzer. Les entrées les plus récentes apparaissent en premier.",
+          "type": "logs",
+          "gridPos": {
+            "x": 0,
+            "y": 22,
+            "w": 24,
+            "h": 14
+          },
+          "datasource": {
+            "type": "loki",
+            "uid": "tp-loki"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "loki",
+                "uid": "tp-loki"
+              },
+              "expr": "{namespace=\"default\", app=~\"api-gateway|feedback-api|logic-api|frontend\"}",
+              "queryType": "range",
+              "maxLines": 250
+            }
+          ],
+          "options": {
+            "showTime": true,
+            "showLabels": true,
+            "showCommonLabels": false,
+            "wrapLogMessage": true,
+            "prettifyLogMessage": false,
+            "enableLogDetails": true,
+            "dedupStrategy": "none",
+            "sortOrder": "Descending"
           }
         }
       ]
