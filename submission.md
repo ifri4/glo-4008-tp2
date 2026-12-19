@@ -9,6 +9,8 @@
 
 - (FA31) Intégration de Loki et Grafana Alloy pour la collecte et la centralisation des journaux des microservices Kubernetes (5 %)
 
+- (FA1) Sécurisation des communications externes en HTTPS avec Caddy et des certificats TLS générés automatiquement par une autorité de certification locale (10 %)
+
 ### Directives nécessaires à la correction
 
 #### FA32 – Prometheus
@@ -37,5 +39,22 @@ Les journaux des microservices sont accessibles dans le panneau
 `Journaux des microservices` du tableau de bord Grafana.
 Voir les directives de la fonctionnalité FA34 (Grafana) pour y accéder!
 
+
+#### FA1 – HTTPS
+
+Exécuter la commande suivante :
+
+```bash
+kubectl port-forward svc/sentence-https 8443:443
+```
+
+Accéder à https://localhost:8443. Un avertissement du navigateur est attendu en raison de l'utilisation d'une autorité de certification locale.
+
+Pour vérifier automatiquement le certificat et les routes HTTPS :
+
+```bash
+bash submission/fa1/test-https.sh
+```
+
 ### Commentaires généraux:
-XXXXX
+Pour FA1 on a implémentée en utilisant Caddy, qui agit comme reverse proxy et génère automatiquement les certificats TLS à partir d'une autorité de certification locale. Cela permet de sécuriser les échanges entre le client et l’application tout en gardant les ingress existants.
