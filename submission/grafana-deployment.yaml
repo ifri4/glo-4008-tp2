@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 472
+      containers:
+        - name: grafana
+          image: grafana/grafana:13.4.0-ubuntu
+          # Compte admin temporaire avec mot de passe aléatoire, sans secret dans Git.
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              GF_SECURITY_ADMIN_PASSWORD="$(cat /proc/sys/kernel/random/uuid)"
+              export GF_SECURITY_ADMIN_PASSWORD
+              exec /run.sh
+          env:
+            - name: GF_AUTH_ANONYMOUS_ENABLED
+              value: "true"
+            - name: GF_AUTH_ANONYMOUS_ORG_ROLE
+              value: Viewer
+            - name: GF_AUTH_DISABLE_LOGIN_FORM
+              value: "true"
+            - name: GF_USERS_ALLOW_SIGN_UP
+              value: "false"
+            - name: GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH
+              value: /etc/grafana/tp-dashboards/sentence.json
+          ports:
+            - name: http
+              containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+          volumeMounts:
+            - name: sources
+              mountPath: /etc/grafana/provisioning/datasources
+              readOnly: true
+            - name: providers
+              mountPath: /etc/grafana/provisioning/dashboards
+              readOnly: true
+            - name: dashboard
+              mountPath: /etc/grafana/tp-dashboards
+              readOnly: true
+            - name: data
+              mountPath: /var/lib/grafana
+      volumes:
+        - name: sources
+          configMap:
+            name: grafana-provisioning
+            items:
+              - key: prometheus.yaml
+                path: prometheus.yaml
+        - name: providers
+          configMap:
+            name: grafana-provisioning
+            items:
+              - key: provider.yaml
+                path: provider.yaml
+        - name: dashboard
+          configMap:
+            name: grafana-dashboard
+        - name: data
+          emptyDir: {}

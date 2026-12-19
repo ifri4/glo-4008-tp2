@@ -1,17 +1,33 @@
 # Description de la remise
 
-### Nom complet: XXXXX
-### NIP: 111 111 111
+### Nom complet: Mohammed Ilef Ikhelef, Daigle, Benoit, Ntamen, Mesmin
+### NIP: 536 836 653, 
 ### Liste des codes et descriptions des fonctionnalités sélectionnées:
-Exemple:
-- (FA2) Intégration du Service Mesh Consul-Connect ==> 5%
-- (FA21) Intégration de la fonctionnalité de Service Discovery de Consul-Connect ==> 5%
-- (FA22) Observabilité des services et de leurs états (healthcheck) au travers du UI de Consul ==> 5%
-- (FA23) Définition d'Intentions limitant la communication entre les services au strict nécessaire ==> 10%
-- (FA24) Configuration de Canary Deployment et/ou Blue-green/A-B Deployment ==> 10%
+- (FA32) Intégration de Prometheus pour surveiller la consommation CPU et mémoire des pods Kubernetes (5 %)
+
+- (FA34) Intégration de Grafana pour visualiser la consommation CPU et mémoire des pods à partir des métriques collectées par Prometheus (10 %)
 
 ### Directives nécessaires à la correction
-XXXXX
+
+#### FA32 – Prometheus
+
+Exécuter la commande suivante pour accéder à Prometheus :
+
+```bash
+kubectl port-forward svc/prometheus 9090:9090
+```
+
+Accéder à http://localhost:9090/targets pour vérifier que les trois nœuds sont en état UP.
+
+#### FA34 – Grafana
+
+Exécuter la commande suivante pour accéder à Grafana :
+
+```bash
+kubectl port-forward svc/grafana 3000:3000
+```
+
+Accéder à http://localhost:3000 pour consulter le tableau de bord préconfiguré. Aucune authentification n'est nécessaire.
 
 ### Commentaires généraux:
 XXXXX
