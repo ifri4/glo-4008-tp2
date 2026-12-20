@@ -1,7 +1,7 @@
 # Description de la remise
 
-### Nom complet: Mohammed Ilef Ikhelef
-### NIP: 536 836 653
+### Nom complet: Mohammed Ilef Ikhelef, Daigle Benoit, Ntamen Mesmin
+### NIP: 536 836 653, 537 002 267, 537 327 212
 ### Liste des codes et descriptions des fonctionnalités sélectionnées:
 - (FA32) Intégration de Prometheus pour surveiller la consommation CPU et mémoire des pods Kubernetes (5 %)
 
